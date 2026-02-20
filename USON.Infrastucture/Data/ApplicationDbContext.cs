@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using USON.Domain.Entities;
 
-namespace USON.Infrastucture.Data
+namespace USON.Infrastructure.Data
 {
     public class ApplicationDbContext : IdentityDbContext<IdentityUser>
     {

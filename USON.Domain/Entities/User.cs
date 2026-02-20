@@ -20,10 +20,10 @@ namespace USON.Domain.Entities
         public int? WordNo { get; set; }
         public string? VillageName { get; set; }
         public string? SchoolName { get; set; }
-        public string ?SSCPassingYear { get; set; }
+        public string? SSCPassingYear { get; set; }
         public string ?CollegelName { get; set; }
         public string ?HSCPassingYear { get; set; }
-        public string ?Occupation {  get; set; }
+        public string? Occupation {  get; set; }
         public string? CurrentLocation { get; set; }
         public string? Role { get; set; }
         public DateTime? CreatedAt { get; set; }

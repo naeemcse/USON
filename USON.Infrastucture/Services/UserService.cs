@@ -2,9 +2,9 @@
 using USON.Application.DTOs;
 using USON.Application.Interfaces;
 using USON.Domain.Entities;
-using USON.Infrastucture.Data;
+using USON.Infrastructure.Data;
 
-namespace USON.Infrastucture.Services
+namespace USON.Infrastructure.Services
 {
     public class UserService : IUserService
     {
