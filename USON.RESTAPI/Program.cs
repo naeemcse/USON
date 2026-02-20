@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using USON.Application.Interfaces;
-using USON.Infrastucture.Data;
-using USON.Infrastucture.Services;
+using USON.Infrastructure.Data;
+using USON.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 

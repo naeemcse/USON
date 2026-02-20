@@ -12,7 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\USON.Application\USON.Application.csproj" />
-    <ProjectReference Include="..\USON.Infrastucture\USON.Infrastucture.csproj" />
+    <ProjectReference Include="..\USON.Infrastructure\USON.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

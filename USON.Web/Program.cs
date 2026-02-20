@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using USON.Infrastucture.Data;
+using USON.Infrastructure.Data;
 using Serilog;
 using Autofac.Extensions.DependencyInjection;
 using Autofac;

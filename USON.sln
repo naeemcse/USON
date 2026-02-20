@@ -11,7 +11,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "USON.Application", "USON.Ap
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "USON.RESTAPI", "USON.RESTAPI\USON.RESTAPI.csproj", "{3999A0A6-1E54-493A-8636-FFA9109E6D1A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "USON.Infrastructure", "USON.Infrastucture\USON.Infrastructure.csproj", "{A273DFA6-A352-8D07-1BF1-3B0584751A0E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "USON.Infrastructure", "USON.Infrastructure\USON.Infrastructure.csproj", "{EB868D9C-05BF-2271-748A-E7F9A3BAA5AC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -35,10 +35,10 @@ Global
 		{3999A0A6-1E54-493A-8636-FFA9109E6D1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3999A0A6-1E54-493A-8636-FFA9109E6D1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3999A0A6-1E54-493A-8636-FFA9109E6D1A}.Release|Any CPU.Build.0 = Release|Any CPU
-		{A273DFA6-A352-8D07-1BF1-3B0584751A0E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{A273DFA6-A352-8D07-1BF1-3B0584751A0E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{A273DFA6-A352-8D07-1BF1-3B0584751A0E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{A273DFA6-A352-8D07-1BF1-3B0584751A0E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EB868D9C-05BF-2271-748A-E7F9A3BAA5AC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB868D9C-05BF-2271-748A-E7F9A3BAA5AC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB868D9C-05BF-2271-748A-E7F9A3BAA5AC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB868D9C-05BF-2271-748A-E7F9A3BAA5AC}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

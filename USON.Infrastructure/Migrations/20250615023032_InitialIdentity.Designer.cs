@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using USON.Infrastucture.Data;
+using USON.Infrastructure.Data;
 
 #nullable disable
 
-namespace USON.Infrastucture.Migrations
+namespace USON.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
     [Migration("20250615023032_InitialIdentity")]

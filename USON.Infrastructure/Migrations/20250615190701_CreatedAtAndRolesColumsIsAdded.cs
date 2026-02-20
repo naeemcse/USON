@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace USON.Infrastucture.Migrations
+namespace USON.Infrastructure.Migrations
 {
     /// <inheritdoc />
     public partial class CreatedAtAndRolesColumsIsAdded : Migration
