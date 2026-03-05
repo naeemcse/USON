@@ -1,8 +1,72 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Home";
+    var notices = ViewBag.Notices as IEnumerable<NoticeDto> ?? Enumerable.Empty<NoticeDto>();
+    var programPhotos = ViewBag.ProgramPhotos as IEnumerable<ProgramPhotoDto> ?? Enumerable.Empty<ProgramPhotoDto>();
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="hero-section bg-primary text-white py-5 mb-4 rounded">
+    <div class="container text-center">
+        <h1 class="display-4">USON</h1>
+        <p class="lead">University Student Organization of Nakla</p>
+        <p>Non-profit organization for running and previous university students of Nakla Upazila</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8">
+            <h2 class="mb-3">Recent Notices</h2>
+            @if (notices.Any())
+            {
+                <div class="list-group mb-4">
+                    @foreach (var notice in notices.Take(5))
+                    {
+                        <a asp-controller="Notice" asp-action="Details" asp-route-id="@notice.Id" class="list-group-item list-group-item-action">
+                            <h5 class="mb-1">@notice.Title</h5>
+                            <small>@notice.PublishedAt?.ToString("MMM dd, yyyy")</small>
+                        </a>
+                    }
+                </div>
+                <a asp-controller="Notice" asp-action="Index" class="btn btn-outline-primary">View All Notices</a>
+            }
+            else
+            {
+                <p class="text-muted">No notices at the moment.</p>
+            }
+        </div>
+        <div class="col-lg-4">
+            <h2 class="mb-3">Program Photos</h2>
+            @if (programPhotos.Any())
+            {
+                <div id="programPhotosCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner rounded">
+                        @{ var first = true; }
+                        @foreach (var photo in programPhotos.Take(5))
+                        {
+                            <div class="carousel-item @(first ? "active" : "")">
+                                <img src="@photo.ImagePath" class="d-block w-100 img-fluid rounded" alt="@photo.Title" style="max-height: 250px; object-fit: cover;">
+                                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                                    <p class="mb-0">@photo.Title</p>
+                                </div>
+                            </div>
+                            first = false;
+                        }
+                    </div>
+                    @if (programPhotos.Count() > 1)
+                    {
+                        <button class="carousel-control-prev" type="button" data-bs-target="#programPhotosCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#programPhotosCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">No program photos yet.</p>
+            }
+        </div>
+    </div>
 </div>

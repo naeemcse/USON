@@ -1,0 +1,41 @@
+@model DonationCreateDto
+@{
+    ViewData["Title"] = "Add Donation";
+    var users = ViewBag.Users as IEnumerable<AlumniDto> ?? Enumerable.Empty<AlumniDto>();
+}
+
+<h1 class="mb-4">Add Donation</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="UserId" class="form-label">Donor</label>
+        <select asp-for="UserId" class="form-select" required>
+            <option value="">-- Select Donor --</option>
+            @foreach (var u in users)
+            {
+                <option value="@u.Id">@u.Name (@u.Email)</option>
+            }
+        </select>
+        <span asp-validation-for="UserId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Amount" class="form-label"></label>
+        <input asp-for="Amount" class="form-control" type="number" step="0.01" min="0" />
+        <span asp-validation-for="Amount" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DonatedAt" class="form-label"></label>
+        <input asp-for="DonatedAt" class="form-control" type="datetime-local" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Note" class="form-label"></label>
+        <textarea asp-for="Note" class="form-control" rows="2"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Add</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

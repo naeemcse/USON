@@ -1,0 +1,56 @@
+@model AlumniDto
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<h1 class="mb-4">My Profile</h1>
+
+<div class="row">
+    <div class="col-md-4 text-center mb-4">
+        @if (!string.IsNullOrEmpty(Model.PhotoPath))
+        {
+            <img src="@Model.PhotoPath" alt="@Model.Name" class="img-fluid rounded-circle" style="max-width: 200px;" />
+        }
+        else
+        {
+            <div class="rounded-circle bg-secondary d-inline-flex align-items-center justify-content-center text-white" style="width: 200px; height: 200px; font-size: 4rem;">@(Model.Name?.Length > 0 ? Model.Name[0] : '?')</div>
+        }
+        <div class="mt-3">
+            <a asp-action="Edit" class="btn btn-primary">Edit Profile</a>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <dl class="row">
+            <dt class="col-sm-3">Name</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+            <dt class="col-sm-3">Mobile</dt>
+            <dd class="col-sm-9">@Model.Mobile</dd>
+            <dt class="col-sm-3">University</dt>
+            <dd class="col-sm-9">@Model.UniversityName</dd>
+            <dt class="col-sm-3">Session</dt>
+            <dd class="col-sm-9">@Model.Session</dd>
+            <dt class="col-sm-3">Department</dt>
+            <dd class="col-sm-9">@Model.DepartmentName</dd>
+            <dt class="col-sm-3">School</dt>
+            <dd class="col-sm-9">@Model.SchoolName</dd>
+            <dt class="col-sm-3">SSC Year</dt>
+            <dd class="col-sm-9">@Model.SSCPassingYear</dd>
+            <dt class="col-sm-3">College</dt>
+            <dd class="col-sm-9">@Model.CollegeName</dd>
+            <dt class="col-sm-3">HSC Year</dt>
+            <dd class="col-sm-9">@Model.HSCPassingYear</dd>
+            <dt class="col-sm-3">Union</dt>
+            <dd class="col-sm-9">@Model.UnionName</dd>
+            <dt class="col-sm-3">Village</dt>
+            <dd class="col-sm-9">@Model.VillageName</dd>
+            <dt class="col-sm-3">Address</dt>
+            <dd class="col-sm-9">@Model.Address</dd>
+            <dt class="col-sm-3">Occupation</dt>
+            <dd class="col-sm-9">@Model.Occupation</dd>
+            <dt class="col-sm-3">Current Location</dt>
+            <dd class="col-sm-9">@Model.CurrentLocation</dd>
+        </dl>
+    </div>
+</div>

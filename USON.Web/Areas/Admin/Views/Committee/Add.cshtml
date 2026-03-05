@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Add Committee Member";
+    var users = ViewBag.Users as IEnumerable<AlumniDto> ?? Enumerable.Empty<AlumniDto>();
+}
+
+<h1 class="mb-4">Add Committee Member</h1>
+
+<form asp-action="Add" method="post">
+    <div class="mb-3">
+        <label class="form-label">Member</label>
+        <select name="userId" class="form-select" required>
+            <option value="">-- Select Member --</option>
+            @foreach (var u in users)
+            {
+                <option value="@u.Id">@u.Name (@u.Email)</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Role</label>
+        <input type="text" name="role" class="form-control" required placeholder="e.g. President, Secretary" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Display Order</label>
+        <input type="number" name="displayOrder" class="form-control" value="0" />
+    </div>
+    <button type="submit" class="btn btn-primary">Add</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

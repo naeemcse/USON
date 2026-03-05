@@ -1,0 +1,32 @@
+@model PagedResultDto<object>
+@{
+    var query = Context.Request.Query;
+    var queryParams = new Dictionary<string, string>();
+    foreach (var key in query.Keys.Where(k => k != "Page"))
+    {
+        var val = query[key];
+        if (!string.IsNullOrEmpty(val))
+            queryParams[key] = val;
+    }
+    var queryString = string.Join("&", queryParams.Select(kv => $"{kv.Key}={Uri.EscapeDataString(kv.Value)}"));
+    var baseUrl = Context.Request.Path + (string.IsNullOrEmpty(queryString) ? "?" : "?" + queryString + "&");
+}
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                <a class="page-link" href="@(Model.HasPreviousPage ? baseUrl + "Page=" + (Model.Page - 1) : "#")">Previous</a>
+            </li>
+            @for (var i = 1; i <= Math.Min(Model.TotalPages, 10); i++)
+            {
+                <li class="page-item @(i == Model.Page ? "active" : "")">
+                    <a class="page-link" href="@(baseUrl)Page=@i">@i</a>
+                </li>
+            }
+            <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                <a class="page-link" href="@(Model.HasNextPage ? baseUrl + "Page=" + (Model.Page + 1) : "#")">Next</a>
+            </li>
+        </ul>
+    </nav>
+}

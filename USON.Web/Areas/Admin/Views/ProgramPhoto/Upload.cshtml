@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Upload Program Photo";
+}
+
+<h1 class="mb-4">Upload Program Photo</h1>
+
+<form asp-action="Upload" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label class="form-label">Photo</label>
+        <input type="file" name="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input type="text" name="title" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Display Order</label>
+        <input type="number" name="displayOrder" class="form-control" value="0" />
+    </div>
+    <button type="submit" class="btn btn-primary">Upload</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

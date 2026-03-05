@@ -1,0 +1,26 @@
+@model IEnumerable<NoticeDto>
+@{
+    ViewData["Title"] = "Notices";
+}
+
+<h1 class="mb-4">Notices</h1>
+
+@if (Model.Any())
+{
+    <div class="list-group">
+        @foreach (var notice in Model)
+        {
+            <a asp-action="Details" asp-route-id="@notice.Id" class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">@notice.Title</h5>
+                    <small>@notice.PublishedAt?.ToString("MMM dd, yyyy")</small>
+                </div>
+                <p class="mb-0 mt-2 text-muted">@(notice.Content?.Length > 150 ? notice.Content.Substring(0, 150) + "..." : notice.Content)</p>
+            </a>
+        }
+    </div>
+}
+else
+{
+    <p class="text-muted">No notices at the moment.</p>
+}

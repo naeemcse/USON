@@ -1,0 +1,70 @@
+@model PagedResultDto<AlumniDto>
+@{
+    ViewData["Title"] = "Manage Users";
+    var filter = ViewBag.Filter as AlumniFilterDto ?? new AlumniFilterDto();
+}
+
+<h1 class="mb-4">Manage Users</h1>
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">Create User</a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <button class="btn btn-link text-decoration-none p-0" type="button" data-bs-toggle="collapse" data-bs-target="#filterCollapse">Filters</button>
+    </div>
+    <div class="collapse" id="filterCollapse">
+        <div class="card-body">
+            <form method="get" asp-action="Index" class="row g-3">
+                <div class="col-12 col-md-4">
+                    <input type="text" name="Name" class="form-control" value="@filter.Name" placeholder="Name" />
+                </div>
+                <div class="col-12 col-md-4">
+                    <input type="text" name="UniversityName" class="form-control" value="@filter.UniversityName" placeholder="University" />
+                </div>
+                <input type="hidden" name="Page" value="1" />
+                <input type="hidden" name="PageSize" value="@filter.PageSize" />
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>University</th>
+                <th>Role</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model.Items)
+            {
+                <tr>
+                    <td>@u.Name</td>
+                    <td>@u.Email</td>
+                    <td>@u.Mobile</td>
+                    <td>@u.UniversityName</td>
+                    <td>@u.Role</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@u.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@u.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this user?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<partial name="_Pagination" model="Model" />

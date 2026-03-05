@@ -1,0 +1,28 @@
+@model IEnumerable<CommitteeMemberDto>
+@{
+    ViewData["Title"] = "Committee";
+}
+
+<h1 class="mb-4">Committee Members</h1>
+
+@if (Model.Any())
+{
+    <div class="row">
+        @foreach (var member in Model)
+        {
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">@member.UserName</h5>
+                        <p class="card-text text-primary fw-bold">@member.Role</p>
+                        <p class="card-text text-muted small">@member.StartDate.ToString("MMM yyyy") - @(member.EndDate?.ToString("MMM yyyy") ?? "Present")</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p class="text-muted">Committee information will be updated soon.</p>
+}

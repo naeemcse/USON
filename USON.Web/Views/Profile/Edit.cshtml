@@ -1,0 +1,105 @@
+@model AlumniUpdateDto
+@{
+    ViewData["Title"] = "Edit Profile";
+    var photoPath = ViewBag.PhotoPath as string;
+}
+
+<h1 class="mb-4">Edit Profile</h1>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            @if (!string.IsNullOrEmpty(photoPath))
+            {
+                <img src="@photoPath" alt="Profile" class="img-fluid rounded-circle mb-2" style="max-width: 150px;" />
+            }
+            <div class="mb-2">
+                <label class="form-label">Profile Photo</label>
+                <input type="file" name="Photo" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Mobile" class="form-label"></label>
+                <input asp-for="Mobile" class="form-control" />
+                <span asp-validation-for="Mobile" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="UniversityName" class="form-label"></label>
+                <input asp-for="UniversityName" class="form-control" />
+                <span asp-validation-for="UniversityName" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Session" class="form-label"></label>
+                    <input asp-for="Session" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="DepartmentName" class="form-label"></label>
+                    <input asp-for="DepartmentName" class="form-control" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="SchoolName" class="form-label"></label>
+                    <input asp-for="SchoolName" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="SSCPassingYear" class="form-label"></label>
+                    <input asp-for="SSCPassingYear" class="form-control" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CollegeName" class="form-label"></label>
+                    <input asp-for="CollegeName" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="HSCPassingYear" class="form-label"></label>
+                    <input asp-for="HSCPassingYear" class="form-control" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="UnionName" class="form-label"></label>
+                    <input asp-for="UnionName" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="VillageName" class="form-label"></label>
+                    <input asp-for="VillageName" class="form-control" />
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Address" class="form-label"></label>
+                <textarea asp-for="Address" class="form-control" rows="2"></textarea>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Occupation" class="form-label"></label>
+                    <input asp-for="Occupation" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CurrentLocation" class="form-label"></label>
+                    <input asp-for="CurrentLocation" class="form-control" />
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

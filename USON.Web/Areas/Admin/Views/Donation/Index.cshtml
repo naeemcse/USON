@@ -1,0 +1,43 @@
+@model PagedResultDto<DonationDto>
+@{
+    ViewData["Title"] = "Manage Donations";
+}
+
+<h1 class="mb-4">Manage Donations</h1>
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">Add Donation</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Donor</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Note</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var d in Model.Items)
+            {
+                <tr>
+                    <td>@d.UserName</td>
+                    <td>@d.Amount.ToString("N2")</td>
+                    <td>@d.DonatedAt.ToString("MMM dd, yyyy")</td>
+                    <td>@d.Note</td>
+                    <td>
+                        <form asp-action="Delete" asp-route-id="@d.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this donation?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<partial name="_Pagination" model="Model" />

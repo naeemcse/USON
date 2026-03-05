@@ -1,0 +1,92 @@
+@model PagedResultDto<AlumniDto>
+@{
+    ViewData["Title"] = "Alumni";
+    var filter = ViewBag.Filter as AlumniFilterDto ?? new AlumniFilterDto();
+}
+
+<h1 class="mb-4">Alumni Directory</h1>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <button class="btn btn-link text-decoration-none p-0" type="button" data-bs-toggle="collapse" data-bs-target="#filterCollapse" aria-expanded="false">
+            Filters
+        </button>
+    </div>
+    <div class="collapse" id="filterCollapse">
+        <div class="card-body">
+            <form method="get" asp-action="Index" class="row g-3">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="Name" class="form-control" value="@filter.Name" placeholder="Search by name" />
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label class="form-label">University</label>
+                    <input type="text" name="UniversityName" class="form-control" value="@filter.UniversityName" placeholder="University name" />
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label class="form-label">School</label>
+                    <input type="text" name="SchoolName" class="form-control" value="@filter.SchoolName" placeholder="School name" />
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label class="form-label">College</label>
+                    <input type="text" name="CollegeName" class="form-control" value="@filter.CollegeName" placeholder="College name" />
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label class="form-label">Session</label>
+                    <input type="text" name="Session" class="form-control" value="@filter.Session" placeholder="Session" />
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label class="form-label">Union</label>
+                    <input type="text" name="UnionName" class="form-control" value="@filter.UnionName" placeholder="Union" />
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label class="form-label">Village</label>
+                    <input type="text" name="VillageName" class="form-control" value="@filter.VillageName" placeholder="Village" />
+                </div>
+                <input type="hidden" name="Page" value="1" />
+                <input type="hidden" name="PageSize" value="@filter.PageSize" />
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">Apply Filters</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    @foreach (var alumni in Model.Items)
+    {
+        <div class="col-12 col-sm-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    @if (!string.IsNullOrEmpty(alumni.PhotoPath))
+                    {
+                        <img src="@alumni.PhotoPath" alt="@alumni.Name" class="rounded-circle mb-2" style="width: 80px; height: 80px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <div class="rounded-circle bg-secondary d-inline-flex align-items-center justify-content-center mb-2 text-white" style="width: 80px; height: 80px; font-size: 2rem;">@(alumni.Name?.Length > 0 ? alumni.Name[0] : '?')</div>
+                    }
+                    <h5 class="card-title">@alumni.Name</h5>
+                    <p class="card-text text-muted small mb-1">@alumni.UniversityName</p>
+                    @if (!string.IsNullOrEmpty(alumni.Session))
+                    {
+                        <p class="card-text text-muted small mb-1">Session: @alumni.Session</p>
+                    }
+                    @if (!string.IsNullOrEmpty(alumni.Occupation))
+                    {
+                        <p class="card-text text-muted small">@alumni.Occupation</p>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Items.Any())
+{
+    <p class="text-muted text-center">No alumni found.</p>
+}
+
+<partial name="_Pagination" model="Model" />

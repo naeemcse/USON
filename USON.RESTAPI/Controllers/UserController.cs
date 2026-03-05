@@ -1,4 +1,3 @@
-﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using USON.Application.DTOs;
 using USON.Application.Interfaces;
@@ -9,48 +8,50 @@ namespace USON.RESTAPI.Controllers
     [ApiController]
     public class UserController : ControllerBase
     {
-        private readonly IUserService _userService;
+        private readonly IAlumniService _alumniService;
 
-        public UserController(IUserService userService)
+        public UserController(IAlumniService alumniService)
         {
-            _userService = userService;
+            _alumniService = alumniService;
         }
+
         [HttpPost]
-        public async Task<IActionResult> Create(RegisterUserDto userDto)
+        public async Task<IActionResult> Create([FromBody] AlumniCreateDto dto)
         {
-            var created = await _userService.CreateAsync(userDto);
+            var created = await _alumniService.CreateAsync(dto);
+            if (created == null) return BadRequest("Failed to create user");
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
+
         [HttpGet]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetAll([FromQuery] int page = 1, [FromQuery] int pageSize = 20)
         {
-            var users = await _userService.GetAllAsync();
-            return Ok(users);
+            var result = await _alumniService.GetPagedAsync(new AlumniFilterDto { Page = page, PageSize = pageSize });
+            return Ok(result);
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(Guid id)
+        public async Task<IActionResult> GetById(string id)
         {
-            var user = await _userService.GetByIdAsync(id);
+            var user = await _alumniService.GetByIdAsync(id);
             if (user == null) return NotFound();
             return Ok(user);
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(Guid id, RegisterUserDto userDto)
+        public async Task<IActionResult> Update(string id, [FromBody] AlumniUpdateDto dto)
         {
-            var result = await _userService.UpdateAsync(id, userDto);
+            var result = await _alumniService.UpdateAsync(id, dto);
             if (!result) return NotFound();
             return NoContent();
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(Guid id)
+        public async Task<IActionResult> Delete(string id)
         {
-            var result = await _userService.DeleteAsync(id);
+            var result = await _alumniService.DeleteAsync(id);
             if (!result) return NotFound();
             return NoContent();
         }
-
     }
 }

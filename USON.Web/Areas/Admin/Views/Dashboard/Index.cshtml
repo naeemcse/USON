@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h1 class="mb-4">Admin Dashboard</h1>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Users</h5>
+                <p class="card-text">Manage alumni and admin users.</p>
+                <a asp-controller="User" asp-action="Index" class="btn btn-primary">Manage Users</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Notices</h5>
+                <p class="card-text">Create and manage notices.</p>
+                <a asp-controller="Notice" asp-action="Index" class="btn btn-primary">Manage Notices</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Donations</h5>
+                <p class="card-text">Manage donation records.</p>
+                <a asp-controller="Donation" asp-action="Index" class="btn btn-primary">Manage Donations</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Committee</h5>
+                <p class="card-text">Manage committee members.</p>
+                <a asp-controller="Committee" asp-action="Index" class="btn btn-primary">Manage Committee</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Program Photos</h5>
+                <p class="card-text">Upload and manage program photos.</p>
+                <a asp-controller="ProgramPhoto" asp-action="Index" class="btn btn-primary">Manage Photos</a>
+            </div>
+        </div>
+    </div>
+</div>

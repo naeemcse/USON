@@ -1,0 +1,48 @@
+@model IEnumerable<CommitteeMemberDto>
+@{
+    ViewData["Title"] = "Manage Committee";
+}
+
+<h1 class="mb-4">Manage Committee</h1>
+
+<div class="mb-3">
+    <a asp-action="Add" class="btn btn-primary">Add Member</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Active</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Model)
+            {
+                <tr>
+                    <td>@m.UserName</td>
+                    <td>@m.Role</td>
+                    <td>@m.StartDate.ToString("MMM dd, yyyy")</td>
+                    <td>@(m.EndDate?.ToString("MMM dd, yyyy") ?? "Present")</td>
+                    <td>@(m.IsActive ? "Yes" : "No")</td>
+                    <td>
+                        <form asp-action="Remove" asp-route-id="@m.Id" method="post" class="d-inline" onsubmit="return confirm('Remove from committee?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No committee members yet.</p>
+}

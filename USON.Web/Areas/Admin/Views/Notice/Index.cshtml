@@ -1,0 +1,47 @@
+@model IEnumerable<NoticeDto>
+@{
+    ViewData["Title"] = "Manage Notices";
+}
+
+<h1 class="mb-4">Manage Notices</h1>
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">Create Notice</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Published</th>
+                <th>Active</th>
+                <th>Created</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var n in Model)
+            {
+                <tr>
+                    <td>@n.Title</td>
+                    <td>@(n.PublishedAt?.ToString("MMM dd, yyyy") ?? "-")</td>
+                    <td>@(n.IsActive ? "Yes" : "No")</td>
+                    <td>@n.CreatedAt.ToString("MMM dd, yyyy")</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@n.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@n.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this notice?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No notices yet.</p>
+}
